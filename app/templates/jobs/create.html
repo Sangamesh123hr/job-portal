@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Post a Job - JobPortal{% endblock %}
+
+{% block styles %}
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 60px 0;
+        margin-bottom: 50px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="text-white">Post a New Job</h1>
+        <p class="text-white-50">Create a new job listing</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-3">
+                            {{ form.title.label(class="form-label") }}
+                            {{ form.title(class="form-control") }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.description.label(class="form-label") }}
+                            {{ form.description(class="form-control", rows="5") }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.requirements.label(class="form-label") }}
+                            {{ form.requirements(class="form-control", rows="3") }}
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.location.label(class="form-label") }}
+                                {{ form.location(class="form-control") }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.job_type.label(class="form-label") }}
+                                {{ form.job_type(class="form-select") }}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.experience_level.label(class="form-label") }}
+                                {{ form.experience_level(class="form-select") }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.is_remote(class="form-check-input") }}
+                                {{ form.is_remote.label(class="form-check-label ms-2") }}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                {{ form.salary_min.label(class="form-label") }}
+                                {{ form.salary_min(class="form-control") }}
+                            </div>
+                            <div class="col-md-4">
+                                {{ form.salary_max.label(class="form-label") }}
+                                {{ form.salary_max(class="form-control") }}
+                            </div>
+                            <div class="col-md-4">
+                                {{ form.salary_currency.label(class="form-label") }}
+                                {{ form.salary_currency(class="form-select") }}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.skills_required.label(class="form-label") }}
+                            {{ form.skills_required(class="form-control", rows="2", placeholder="Python, JavaScript, React, etc.") }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.benefits.label(class="form-label") }}
+                            {{ form.benefits(class="form-control", rows="3") }}
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-2"></i>Post Job
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

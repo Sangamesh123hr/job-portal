@@ -1,0 +1,113 @@
+<footer class="mt-5">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Company Info -->
+            <div class="col-lg-4 col-md-6">
+                <h5 class="mb-4 fw-bold">
+                    <i class="bi bi-briefcase-fill me-2"></i>JobPortal
+                </h5>
+                <p class="text-white-50 mb-4">
+                    Connecting talented job seekers with their dream careers. 
+                    We make recruitment simple, efficient, and accessible.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="social-icon">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="col-lg-2 col-md-6">
+                <h6 class="mb-4 fw-bold">Quick Links</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="{{ url_for('main.home') }}" class="footer-link">Home</a></li>
+                    <li class="mb-2"><a href="{{ url_for('jobs.index') }}" class="footer-link">Browse Jobs</a></li>
+                    <li class="mb-2"><a href="{{ url_for('main.about') }}" class="footer-link">About Us</a></li>
+                    <li class="mb-2"><a href="{{ url_for('main.contact') }}" class="footer-link">Contact</a></li>
+                </ul>
+            </div>
+            
+            <!-- For Employers -->
+            <div class="col-lg-2 col-md-6">
+                <h6 class="mb-4 fw-bold">For Employers</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="{{ url_for('jobs.create') }}" class="footer-link">Post a Job</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Pricing</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Employer Login</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Resources</a></li>
+                </ul>
+            </div>
+            
+            <!-- For Job Seekers -->
+            <div class="col-lg-2 col-md-6">
+                <h6 class="mb-4 fw-bold">For Job Seekers</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="{{ url_for('jobs.index') }}" class="footer-link">Find Jobs</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Career Advice</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Resume Tips</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Salary Guide</a></li>
+                </ul>
+            </div>
+            
+            <!-- Contact Info -->
+            <div class="col-lg-2 col-md-6">
+                <h6 class="mb-4 fw-bold">Contact</h6>
+                <ul class="list-unstyled text-white-50">
+                    <li class="mb-2">
+                        <i class="bi bi-envelope me-2"></i>support@jobportal.com
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-telephone me-2"></i>+1 (555) 123-4567
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-geo-alt me-2"></i>123 Job Street, NY
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <hr class="my-4 border-secondary">
+        
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="text-white-50 mb-0">
+                    &copy; 2024 JobPortal. All rights reserved.
+                </p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <a href="{{ url_for('main.privacy') }}" class="footer-link me-3">Privacy Policy</a>
+                <a href="{{ url_for('main.terms') }}" class="footer-link">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .social-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+    
+    .social-icon:hover {
+        background: var(--primary-color);
+        transform: translateY(-3px);
+    }
+</style>

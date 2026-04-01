@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+
+{% block title %}Register - JobPortal{% endblock %}
+
+{% block styles %}
+<style>
+    .auth-page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 50px 0;
+    }
+    
+    .auth-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        max-width: 900px;
+        width: 100%;
+    }
+    
+    .auth-image {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+    }
+    
+    .auth-image img {
+        max-width: 100%;
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    .auth-form {
+        padding: 50px;
+    }
+    
+    .form-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+    
+    .form-subtitle {
+        color: #6b7280;
+        margin-bottom: 30px;
+    }
+    
+    .role-selector {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+    
+    .role-option {
+        flex: 1;
+        padding: 20px;
+        border: 2px solid #e5e7eb;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+    
+    .role-option:hover {
+        border-color: var(--primary-color);
+    }
+    
+    .role-option.selected {
+        border-color: var(--primary-color);
+        background: rgba(79, 70, 229, 0.05);
+    }
+    
+    .role-option i {
+        font-size: 2rem;
+        color: var(--primary-color);
+        margin-bottom: 10px;
+    }
+    
+    .role-option h5 {
+        margin: 0;
+        font-weight: 600;
+    }
+    
+    .role-option p {
+        font-size: 0.85rem;
+        color: #6b7280;
+        margin: 5px 0 0;
+    }
+    
+    .password-strength {
+        height: 5px;
+        border-radius: 5px;
+        margin-top: 10px;
+        transition: all 0.3s ease;
+    }
+    
+    .strength-weak { background: #ef4444; width: 25%; }
+    .strength-fair { background: #f59e0b; width: 50%; }
+    .strength-good { background: #10b981; width: 75%; }
+    .strength-strong { background: #059669; width: 100%; }
+    
+    .terms-check {
+        display: flex;
+        align-items: start;
+        gap: 10px;
+    }
+    
+    .terms-check input {
+        margin-top: 3px;
+    }
+    
+    .terms-check label {
+        font-size: 0.9rem;
+        color: #6b7280;
+    }
+    
+    @media (max-width: 768px) {
+        .auth-image {
+            display: none;
+        }
+        
+        .auth-form {
+            padding: 30px;
+        }
+        
+        .role-selector {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="auth-card">
+                    <div class="row g-0">
+                        <div class="col-lg-6 d-none d-lg-block">
+                            <div class="auth-image h-100">
+                                <img src="https://cdni.iconscout.com/illustration/premium/thumb/job-search-4486894-3723269.png" 
+                                     alt="Register">
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="auth-form">
+                                <div class="text-center mb-4">
+                                    <a href="{{ url_for('main.home') }}" class="navbar-brand">
+                                        <i class="bi bi-briefcase-fill me-2" style="color: var(--primary-color);"></i>
+                                        <span style="font-weight: 700; font-size: 1.5rem;">JobPortal</span>
+                                    </a>
+                                </div>
+                                
+                                <h2 class="form-title">Create Account</h2>
+                                <p class="form-subtitle">Join thousands of job seekers and employers</p>
+                                
+                                <form method="POST" action="{{ url_for('auth.register') }}">
+                                    {{ form.hidden_tag() }}
+                                    
+                                    <!-- Role Selector -->
+                                    <div class="role-selector">
+                                        <div class="role-option {% if form.role.data == 'seeker' %}selected{% endif %}" 
+                                             onclick="selectRole('seeker')">
+                                            <i class="bi bi-person"></i>
+                                            <h5>Job Seeker</h5>
+                                            <p>Looking for a job</p>
+                                        </div>
+                                        <div class="role-option {% if form.role.data == 'employer' %}selected{% endif %}"
+                                             onclick="selectRole('employer')">
+                                            <i class="bi bi-building"></i>
+                                            <h5>Employer</h5>
+                                            <p>Hiring talent</p>
+                                        </div>
+                                    </div>
+                                    
+                                    {{ form.role(type="hidden", id="role_input") }}
+                                    
+                                    <div class="mb-3">
+                                        {{ form.username.label(class="form-label fw-medium") }}
+                                        {{ form.username(class="form-control", placeholder="Choose a username") }}
+                                        {% if form.username.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {{ form.username.errors[0] }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        {{ form.email.label(class="form-label fw-medium") }}
+                                        {{ form.email(class="form-control", placeholder="Enter your email") }}
+                                        {% if form.email.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {{ form.email.errors[0] }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        {{ form.password.label(class="form-label fw-medium") }}
+                                        {{ form.password(class="form-control", placeholder="Create a password", id="password") }}
+                                        <div class="password-strength" id="passwordStrength"></div>
+                                        {% if form.password.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {{ form.password.errors[0] }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        {{ form.confirm_password.label(class="form-label fw-medium") }}
+                                        {{ form.confirm_password(class="form-control", placeholder="Confirm your password") }}
+                                        {% if form.confirm_password.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {{ form.confirm_password.errors[0] }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <div class="terms-check">
+                                            {{ form.agree_terms() }}
+                                            {{ form.agree_terms.label }}
+                                        </div>
+                                        {% if form.agree_terms.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {{ form.agree_terms.errors[0] }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary w-100 py-3">
+                                        <i class="bi bi-person-plus me-2"></i>Create Account
+                                    </button>
+                                </form>
+                                
+                                <p class="text-center mt-4 mb-0">
+                                    Already have an account? 
+                                    <a href="{{ url_for('auth.login') }}" class="text-decoration-none fw-bold"
+                                       style="color: var(--primary-color);">
+                                        Login
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Role selector
+    function selectRole(role) {
+        document.querySelectorAll('.role-option').forEach(opt => opt.classList.remove('selected'));
+        document.querySelector(`.role-option[onclick="selectRole('${role}')"]`).classList.add('selected');
+        document.getElementById('role_input').value = role;
+    }
+    
+    // Initialize with default
+    selectRole('seeker');
+    
+    // Password strength
+    const passwordInput = document.getElementById('password');
+    const strengthBar = document.getElementById('passwordStrength');
+    
+    passwordInput.addEventListener('input', function() {
+        const password = this.value;
+        let strength = 0;
+        
+        if (password.length >= 8) strength++;
+        if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength++;
+        if (password.match(/\d/)) strength++;
+        if (password.match(/[^a-zA-Z\d]/)) strength++;
+        
+        strengthBar.className = 'password-strength';
+        if (password.length === 0) {
+            strengthBar.style.width = '0';
+        } else if (strength <= 1) {
+            strengthBar.classList.add('strength-weak');
+        } else if (strength === 2) {
+            strengthBar.classList.add('strength-fair');
+        } else if (strength === 3) {
+            strengthBar.classList.add('strength-good');
+        } else {
+            strengthBar.classList.add('strength-strong');
+        }
+    });
+</script>
+{% endblock %}

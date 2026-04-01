@@ -1,0 +1,294 @@
+{% extends "base.html" %}
+
+{% block title %}Employer Dashboard - JobPortal{% endblock %}
+
+{% block styles %}
+<style>
+    .dashboard-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 60px 0 100px;
+        margin-bottom: -40px;
+    }
+    
+    .stat-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+    
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+    }
+    
+    .applicant-card {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+    }
+    
+    .applicant-card:hover {
+        transform: translateX(5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .job-mini-card {
+        background: white;
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-left: 3px solid var(--primary-color);
+        transition: all 0.3s ease;
+    }
+    
+    .job-mini-card:hover {
+        transform: translateX(5px);
+    }
+    
+    .sidebar-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 100px;
+    }
+    
+    .menu-item {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        border-radius: 10px;
+        color: var(--dark-color);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        margin-bottom: 5px;
+    }
+    
+    .menu-item:hover, .menu-item.active {
+        background: rgba(79, 70, 229, 0.1);
+        color: var(--primary-color);
+    }
+    
+    .menu-item i {
+        margin-right: 15px;
+        font-size: 1.2rem;
+    }
+    
+    .company-logo-large {
+        width: 100px;
+        height: 100px;
+        border-radius: 20px;
+        background: var(--light-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: var(--primary-color);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Dashboard Header -->
+<div class="dashboard-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="text-white mb-2" data-aos="fade-up">Welcome back, {{ profile.company_name }}!</h1>
+                <p class="text-white-50" data-aos="fade-up" data-aos-delay="100">
+                    Manage your job postings and review applicants
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end" data-aos="fade-up" data-aos-delay="200">
+                <a href="{{ url_for('jobs.create') }}" class="btn btn-light btn-lg">
+                    <i class="bi bi-plus-circle me-2"></i>Post a Job
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3 mb-4">
+            <div class="sidebar-card" data-aos="fade-right">
+                <div class="text-center mb-4">
+                    <div class="company-logo-large mx-auto mb-3">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <h5>{{ profile.company_name }}</h5>
+                    <p class="text-muted mb-0">{{ profile.industry }}</p>
+                    {% if profile.is_verified %}
+                    <span class="badge bg-success mt-2"><i class="bi bi-patch-check-fill me-1"></i>Verified</span>
+                    {% endif %}
+                </div>
+                
+                <a href="{{ url_for('main.dashboard') }}" class="menu-item active">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </a>
+                <a href="{{ url_for('auth.employer_profile') }}" class="menu-item">
+                    <i class="bi bi-building"></i> Company Profile
+                </a>
+                <a href="{{ url_for('jobs.my_jobs') }}" class="menu-item">
+                    <i class="bi bi-briefcase"></i> My Jobs
+                </a>
+                <a href="{{ url_for('jobs.create') }}" class="menu-item">
+                    <i class="bi bi-plus-circle"></i> Post a Job
+                </a>
+                <a href="{{ url_for('auth.account') }}" class="menu-item">
+                    <i class="bi bi-gear"></i> Settings
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="col-lg-9">
+            <!-- Stats Cards -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(79, 70, 229, 0.1); color: var(--primary-color);">
+                            <i class="bi bi-briefcase"></i>
+                        </div>
+                        <div class="stat-number mt-2">{{ active_jobs }}</div>
+                        <div class="text-muted">Active Jobs</div>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                            <i class="bi bi-file-earmark-text"></i>
+                        </div>
+                        <div class="stat-number mt-2">{{ total_applications }}</div>
+                        <div class="text-muted">Total Applicants</div>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                            <i class="bi bi-hourglass-split"></i>
+                        </div>
+                        <div class="stat-number mt-2">{{ pending_count }}</div>
+                        <div class="text-muted">Pending Review</div>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                            <i class="bi bi-eye"></i>
+                        </div>
+                        <div class="stat-number mt-2">{{ total_views }}</div>
+                        <div class="text-muted">Total Views</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Applicants -->
+            <div class="card border-0 shadow-sm mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-header bg-white border-0 py-3">
+                    <h5 class="mb-0"><i class="bi bi-people me-2"></i>Recent Applicants</h5>
+                </div>
+                <div class="card-body p-0">
+                    {% if recent_applications %}
+                        {% for app in recent_applications %}
+                        <div class="applicant-card">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="d-flex">
+                                    <div class="avatar-sm me-3">
+                                        <i class="bi bi-person-circle"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-1">{{ app.applicant.username }}</h6>
+                                        <p class="text-muted mb-1 small">{{ app.job.title }}</p>
+                                        <small class="text-muted">
+                                            Applied {{ app.applied_at.strftime('%d %b %Y') }}
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <span class="status-badge status-{{ app.status }}">
+                                        {{ app.status_display }}
+                                    </span>
+                                    <a href="{{ url_for('jobs.update_application_status', app_id=app.id) }}" 
+                                       class="btn btn-sm btn-outline-primary mt-2">
+                                        Review
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="bi bi-people fs-1 text-muted"></i>
+                            <p class="text-muted mt-2">No applicants yet</p>
+                            <a href="{{ url_for('jobs.create') }}" class="btn btn-primary">Post a Job</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="row g-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-graph-up me-2"></i>Post a New Job</h5>
+                            <p class="card-text text-muted">Reach thousands of qualified candidates</p>
+                            <a href="{{ url_for('jobs.create') }}" class="btn btn-primary">
+                                <i class="bi bi-plus-circle me-2"></i>Create Job
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-briefcase me-2"></i>Manage Jobs</h5>
+                            <p class="card-text text-muted">View and edit your job postings</p>
+                            <a href="{{ url_for('jobs.my_jobs') }}" class="btn btn-outline-primary">
+                                <i class="bi bi-list me-2"></i>View All
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .avatar-sm {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--light-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--primary-color);
+    }
+</style>
+{% endblock %}

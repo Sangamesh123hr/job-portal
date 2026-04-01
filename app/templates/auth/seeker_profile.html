@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - JobPortal{% endblock %}
+
+{% block styles %}
+<style>
+    .profile-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 60px 0;
+        margin-bottom: 50px;
+    }
+    
+    .profile-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .avatar-large {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: var(--gradient-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="text-white mb-2">My Profile</h1>
+                <p class="text-white-50">Manage your job seeker profile</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="profile-card" data-aos="fade-up">
+                <form method="POST" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="text-center mb-4">
+                        <div class="avatar-large mx-auto mb-3">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <h4>{{ current_user.username }}</h4>
+                        <p class="text-muted">{{ current_user.email }}</p>
+                    </div>
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">First Name</label>
+                            {{ form.first_name(class="form-control") }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Last Name</label>
+                            {{ form.last_name(class="form-control") }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone Number</label>
+                            {{ form.phone(class="form-control") }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Location</label>
+                            {{ form.location(class="form-control") }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Years of Experience</label>
+                            {{ form.experience(class="form-control", type="number") }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Expected Salary (USD/year)</label>
+                            {{ form.expected_salary(class="form-control", type="number") }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Skills (comma-separated)</label>
+                            {{ form.skills(class="form-control", rows="3") }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Bio/Summary</label>
+                            {{ form.bio(class="form-control", rows="4") }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Education</label>
+                            {{ form.education(class="form-control", rows="3") }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">LinkedIn URL</label>
+                            {{ form.linkedin_url(class="form-control") }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Portfolio URL</label>
+                            {{ form.portfolio_url(class="form-control") }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Resume (PDF)</label>
+                            {{ form.resume(class="form-control") }}
+                            {% if profile and profile.resume_filename %}
+                            <small class="text-muted">Current: {{ profile.resume_filename }}</small>
+                            {% endif %}
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                {{ form.is_open_to_work(class="form-check-input") }}
+                                <label class="form-check-label">Open to Work</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-2"></i>Save Profile
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

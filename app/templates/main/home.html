@@ -1,0 +1,634 @@
+{% extends "base.html" %}
+
+{% block title %}Find Your Dream Job - JobPortal{% endblock %}
+
+{% block styles %}
+<style>
+    /* Hero Section */
+    .hero-section {
+        min-height: 100vh;
+        background: var(--gradient-hero);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+    }
+    
+    .hero-particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+    
+    .particle {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        animation: float 15s infinite;
+    }
+    
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0) translateX(0);
+            opacity: 0;
+        }
+        10% {
+            opacity: 1;
+        }
+        90% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh) translateX(100px);
+            opacity: 0;
+        }
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 10;
+    }
+    
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 20px;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.25rem;
+        opacity: 0.9;
+        margin-bottom: 40px;
+    }
+    
+    .search-box {
+        background: white;
+        border-radius: 50px;
+        padding: 10px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+    }
+    
+    .search-box .form-control {
+        border: none;
+        padding: 15px 20px;
+    }
+    
+    .search-box .form-control:focus {
+        box-shadow: none;
+    }
+    
+    .search-box .btn {
+        border-radius: 40px;
+        padding: 15px 35px;
+    }
+    
+    .search-icon-input {
+        position: relative;
+    }
+    
+    .search-icon-input i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+    }
+    
+    .search-icon-input input {
+        padding-left: 45px;
+    }
+    
+    /* Stats Section */
+    .stats-section {
+        padding: 80px 0;
+        background: white;
+    }
+    
+    .stat-card {
+        text-align: center;
+        padding: 30px;
+    }
+    
+    .stat-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: rgba(79, 70, 229, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 2rem;
+        color: var(--primary-color);
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--dark-color);
+    }
+    
+    .stat-label {
+        color: #6b7280;
+        font-size: 1rem;
+    }
+    
+    /* Job Cards */
+    .job-card-horizontal {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+    }
+    
+    .job-card-horizontal:hover {
+        transform: translateX(10px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-left-color: var(--primary-color);
+    }
+    
+    .company-logo-small {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        background: var(--light-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--primary-color);
+    }
+    
+    .job-tag {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        margin-right: 8px;
+        margin-bottom: 8px;
+    }
+    
+    .job-tag-fulltime {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+    }
+    
+    .job-tag-parttime {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+    }
+    
+    .job-tag-contract {
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
+    }
+    
+    .job-tag-internship {
+        background: rgba(139, 92, 246, 0.1);
+        color: #8b5cf6;
+    }
+    
+    .job-tag-remote {
+        background: rgba(6, 182, 212, 0.1);
+        color: #06b6d4;
+    }
+    
+    /* Featured Jobs Section */
+    .featured-section {
+        padding: 100px 0;
+        background: var(--light-color);
+    }
+    
+    .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+    
+    .section-subtitle {
+        color: #6b7280;
+        font-size: 1.1rem;
+        margin-bottom: 50px;
+    }
+    
+    /* Categories */
+    .category-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    
+    .category-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .category-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: var(--gradient-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 1.75rem;
+        color: white;
+    }
+    
+    .category-card h5 {
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+    
+    .category-card p {
+        color: #6b7280;
+        margin: 0;
+    }
+    
+    /* CTA Section */
+    .cta-section {
+        padding: 100px 0;
+        background: var(--gradient-hero);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .cta-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 600px;
+        height: 600px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+    }
+    
+    .cta-section::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -10%;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+    }
+    
+    /* Location Tags */
+    .location-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 16px;
+        background: white;
+        border-radius: 25px;
+        margin: 5px;
+        font-size: 0.9rem;
+        color: var(--dark-color);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    .location-tag:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        color: var(--primary-color);
+    }
+    
+    /* How It Works */
+    .how-it-works {
+        padding: 100px 0;
+        background: white;
+    }
+    
+    .step-card {
+        text-align: center;
+        padding: 40px 20px;
+    }
+    
+    .step-number {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: var(--gradient-primary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0 auto 20px;
+    }
+    
+    .step-card h4 {
+        margin-bottom: 15px;
+    }
+    
+    .step-card p {
+        color: #6b7280;
+    }
+    
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+        
+        .search-box {
+            flex-direction: column;
+            border-radius: 20px;
+        }
+        
+        .search-box .btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <div class="hero-content" data-aos="fade-up" data-aos-delay="100">
+                    <h1 class="hero-title text-white">
+                        Find Your <span class="text-warning">Dream Job</span> <br>Today
+                    </h1>
+                    <p class="hero-subtitle text-white">
+                        Connect with thousands of employers and discover opportunities that match your skills and ambitions.
+                    </p>
+                    
+                    <!-- Search Box -->
+                    <form action="{{ url_for('jobs.index') }}" method="GET" class="search-box mb-4">
+                        <div class="search-icon-input flex-grow-1">
+                            <i class="bi bi-search"></i>
+                            <input type="text" name="keywords" class="form-control" placeholder="Job title, keywords, or company">
+                        </div>
+                        <div class="search-icon-input">
+                            <i class="bi bi-geo-alt"></i>
+                            <input type="text" name="location" class="form-control" placeholder="City or region">
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-search me-2"></i>Search
+                        </button>
+                    </form>
+                    
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <span class="text-white-50 me-2">Popular:</span>
+                        <a href="{{ url_for('jobs.index', keywords='Software Engineer') }}" class="location-tag bg-white bg-opacity-25 text-white">Software Engineer</a>
+                        <a href="{{ url_for('jobs.index', keywords='Marketing') }}" class="location-tag bg-white bg-opacity-25 text-white">Marketing</a>
+                        <a href="{{ url_for('jobs.index', keywords='Designer') }}" class="location-tag bg-white bg-opacity-25 text-white">Designer</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-5 d-none d-lg-block" data-aos="fade-left" data-aos-delay="300">
+                <div class="hero-image float">
+                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/job-search-4486894-3723269.png" 
+                         alt="Job Search" 
+                         class="img-fluid"
+                         style="max-width: 100%;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-briefcase"></i>
+                    </div>
+                    <div class="stat-number counter" data-target="{{ total_jobs }}">0</div>
+                    <div class="stat-label">Active Jobs</div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <div class="stat-number counter" data-target="{{ total_companies }}">0</div>
+                    <div class="stat-label">Companies</div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <div class="stat-number counter" data-target="{{ total_applications }}">0</div>
+                    <div class="stat-label">Applications</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Jobs Section -->
+<section class="featured-section">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">Featured <span class="gradient-text">Jobs</span></h2>
+            <p class="section-subtitle">Handpicked opportunities from top companies</p>
+        </div>
+        
+        <div class="row">
+            {% for job in featured_jobs %}
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+                <a href="{{ url_for('jobs.details', job_id=job.id) }}" class="text-decoration-none">
+                    <div class="job-card-horizontal">
+                        <div class="d-flex align-items-start">
+                            <div class="company-logo-small me-3">
+                                <i class="bi bi-building"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="mb-1">{{ job.title }}</h5>
+                                <p class="text-muted mb-2">{{ job.employer.company_name }}</p>
+                                <div class="mb-2">
+                                    <span class="job-tag job-tag-{{ job.job_type }}">
+                                        <i class="bi bi-clock me-1"></i>{{ job.job_type|title }}
+                                    </span>
+                                    {% if job.is_remote %}
+                                    <span class="job-tag job-tag-remote">
+                                        <i class="bi bi-house me-1"></i>Remote
+                                    </span>
+                                    {% endif %}
+                                    <span class="job-tag" style="background: #f3f4f6;">
+                                        <i class="bi bi-geo-alt me-1"></i>{{ job.location }}
+                                    </span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <strong class="text-primary">{{ job.salary_range }}</strong>
+                                    <small class="text-muted">{{ job.created_at.strftime('%d %b') }}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-5" data-aos="fade-up">
+            <a href="{{ url_for('jobs.index') }}" class="btn btn-primary btn-lg">
+                View All Jobs <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">Browse by <span class="gradient-text">Category</span></h2>
+            <p class="section-subtitle">Find jobs in your area of expertise</p>
+        </div>
+        
+        <div class="row g-4">
+            {% set categories = [
+                ('bi-code-slash', 'Technology', '1,234 Jobs'),
+                ('bi-graph-up', 'Marketing', '856 Jobs'),
+                ('bi-palette', 'Design', '642 Jobs'),
+                ('bi-currency-dollar', 'Finance', '528 Jobs'),
+                ('bi-heart-pulse', 'Healthcare', '412 Jobs'),
+                ('bi-book', 'Education', '389 Jobs')
+            ] %}
+            
+            {% for icon, name, count in categories %}
+            <div class="col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+                <a href="{{ url_for('jobs.index', keywords=name) }}" class="text-decoration-none">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="bi {{ icon }}"></i>
+                        </div>
+                        <h5>{{ name }}</h5>
+                        <p>{{ count }}</p>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Popular Locations -->
+<section class="py-5" style="background: var(--light-color);">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">Popular <span class="gradient-text">Locations</span></h2>
+            <p class="section-subtitle">Jobs available in these cities</p>
+        </div>
+        
+        <div class="d-flex flex-wrap justify-content-center" data-aos="fade-up">
+            {% for location, count in popular_locations %}
+            <a href="{{ url_for('jobs.index', location=location) }}" class="location-tag">
+                <i class="bi bi-geo-alt me-2"></i>{{ location }}
+                <span class="ms-2 text-muted">({{ count }})</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+            <p class="section-subtitle">Get started in three simple steps</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h4>Create Your Profile</h4>
+                    <p>Sign up and build your professional profile with your skills and experience.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h4>Search for Jobs</h4>
+                    <p>Browse thousands of job listings and find the perfect match for you.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h4>Apply & Get Hired</h4>
+                    <p>Submit your application with one click and land your dream job.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8" data-aos="fade-right">
+                <h2 class="text-white mb-3">Ready to Find Your Dream Job?</h2>
+                <p class="text-white-50 mb-0">
+                    Join thousands of job seekers who have found their perfect career match.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end" data-aos="fade-left">
+                <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-lg">
+                    Get Started Free <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Create particles
+    function createParticles() {
+        const container = document.getElementById('particles');
+        const particleCount = 30;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            container.appendChild(particle);
+        }
+    }
+    
+    createParticles();
+</script>
+{% endblock %}

@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+
+{% block title %}{{ job.title }} - JobPortal{% endblock %}
+
+{% block styles %}
+<style>
+    .job-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 60px 0;
+        margin-bottom: 50px;
+    }
+    
+    .job-card-main {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .company-logo-large {
+        width: 100px;
+        height: 100px;
+        border-radius: 20px;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .job-tag {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+    
+    .job-tag-fulltime { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+    .job-tag-parttime { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+    .job-tag-contract { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+    .job-tag-internship { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+    .job-tag-remote { background: rgba(6, 182, 212, 0.1); color: #06b6d4; }
+    
+    .info-box {
+        background: var(--light-color);
+        border-radius: 15px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+    }
+    
+    .info-box i {
+        font-size: 1.5rem;
+        color: var(--primary-color);
+        margin-right: 15px;
+    }
+    
+    .content-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    }
+    
+    .content-card h4 {
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid var(--light-color);
+    }
+    
+    .apply-btn {
+        position: sticky;
+        bottom: 20px;
+    }
+    
+    .save-btn {
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+    }
+    
+    .heart-icon {
+        transition: all 0.3s ease;
+    }
+    
+    .heart-icon.active {
+        color: #ef4444;
+        animation: heartBeat 0.6s ease;
+    }
+    
+    @keyframes heartBeat {
+        0% { transform: scale(1); }
+        25% { transform: scale(1.3); }
+        50% { transform: scale(1); }
+        75% { transform: scale(1.3); }
+        100% { transform: scale(1); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<div class="job-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <a href="{{ url_for('jobs.index') }}" class="text-white text-decoration-none mb-3 d-inline-block">
+                    <i class="bi bi-arrow-left me-2"></i>Back to Jobs
+                </a>
+                <h1 class="text-white mb-2" data-aos="fade-up">{{ job.title }}</h1>
+                <p class="text-white-50" data-aos="fade-up" data-aos-delay="100">
+                    {{ job.employer.company_name }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="job-card-main" data-aos="fade-up">
+                <!-- Tags -->
+                <div class="mb-4">
+                    <span class="job-tag job-tag-{{ job.job_type }}">
+                        <i class="bi bi-clock me-2"></i>{{ job.job_type|title }}
+                    </span>
+                    {% if job.is_remote %}
+                    <span class="job-tag job-tag-remote">
+                        <i class="bi bi-house me-2"></i>Remote
+                    </span>
+                    {% endif %}
+                    {% if job.is_featured %}
+                    <span class="job-tag" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                        <i class="bi bi-star me-2"></i>Featured
+                    </span>
+                    {% endif %}
+                </div>
+                
+                <!-- Quick Info -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="info-box">
+                            <i class="bi bi-geo-alt"></i>
+                            <div>
+                                <small class="text-muted d-block">Location</small>
+                                <strong>{{ job.location }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-box">
+                            <i class="bi bi-currency-dollar"></i>
+                            <div>
+                                <small class="text-muted d-block">Salary Range</small>
+                                <strong>{{ job.salary_range }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-box">
+                            <i class="bi bi-bar-chart"></i>
+                            <div>
+                                <small class="text-muted d-block">Experience Level</small>
+                                <strong>{{ job.experience_level|title }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-box">
+                            <i class="bi bi-calendar"></i>
+                            <div>
+                                <small class="text-muted d-block">Posted</small>
+                                <strong>{{ job.created_at.strftime('%d %b %Y') }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Description -->
+                <div class="content-card">
+                    <h4><i class="bi bi-file-text me-2"></i>Job Description</h4>
+                    <p>{{ job.description }}</p>
+                </div>
+                
+                <!-- Requirements -->
+                {% if job.requirements %}
+                <div class="content-card">
+                    <h4><i class="bi bi-list-check me-2"></i>Requirements</h4>
+                    <p>{{ job.requirements }}</p>
+                </div>
+                {% endif %}
+                
+                <!-- Responsibilities -->
+                {% if job.responsibilities %}
+                <div class="content-card">
+                    <h4><i class="bi bi-briefcase me-2"></i>Responsibilities</h4>
+                    <p>{{ job.responsibilities }}</p>
+                </div>
+                {% endif %}
+                
+                <!-- Skills -->
+                {% if job.skills_required %}
+                <div class="content-card">
+                    <h4><i class="bi bi-code-slash me-2"></i>Required Skills</h4>
+                    <div class="d-flex flex-wrap">
+                        {% for skill in job.skills_required.split(',') %}
+                        <span class="job-tag" style="background: var(--light-color);">{{ skill.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Benefits -->
+                {% if job.benefits %}
+                <div class="content-card">
+                    <h4><i class="bi bi-gift me-2"></i>Benefits</h4>
+                    <p>{{ job.benefits }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Company Card -->
+            <div class="card border-0 shadow-sm mb-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-body text-center p-4">
+                    <div class="company-logo-large mx-auto mb-3">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <h5>{{ job.employer.company_name }}</h5>
+                    <p class="text-muted">{{ job.employer.industry }}</p>
+                    {% if job.employer.is_verified %}
+                    <span class="badge bg-success mb-3"><i class="bi bi-patch-check-fill me-1"></i>Verified</span>
+                    {% endif %}
+                    <hr>
+                    <div class="text-start">
+                        <p class="mb-2"><i class="bi bi-geo-alt me-2"></i>{{ job.employer.location }}</p>
+                        {% if job.employer.website %}
+                        <p class="mb-0"><i class="bi bi-globe me-2"></i>{{ job.employer.website }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Job Summary -->
+            <div class="card border-0 shadow-sm mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-body p-4">
+                    <h5 class="mb-3">Job Summary</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="bi bi-people me-2 text-muted"></i>
+                            <strong>{{ job.applications_count }}</strong> applicants
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-eye me-2 text-muted"></i>
+                            <strong>{{ job.views_count }}</strong> views
+                        </li>
+                        {% if job.application_deadline %}
+                        <li class="mb-2">
+                            <i class="bi bi-clock me-2 text-muted"></i>
+                            Expires: {{ job.application_deadline.strftime('%d %b %Y') }}
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="card border-0 shadow-sm apply-btn" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-body p-4">
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.role == 'seeker' %}
+                            {% if has_applied %}
+                            <button class="btn btn-success w-100 mb-3" disabled>
+                                <i class="bi bi-check-circle me-2"></i>Already Applied
+                            </button>
+                            {% else %}
+                            <a href="{{ url_for('jobs.apply', job_id=job.id) }}" class="btn btn-primary w-100 mb-3">
+                                <i class="bi bi-send me-2"></i>Apply Now
+                            </a>
+                            {% endif %}
+                            
+                            <form action="{{ url_for('jobs.save_job', job_id=job.id) }}" method="POST" class="d-inline">
+                                <button type="submit" class="btn btn-outline-primary save-btn {% if has_saved %}active{% endif %}">
+                                    <i class="bi {% if has_saved %}bi-bookmark-fill{% else %}bi-bookmark{% endif %} heart-icon {% if has_saved %}active{% endif %}"></i>
+                                </button>
+                            </form>
+                        {% else %}
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle me-2"></i>Only job seekers can apply for jobs.
+                        </div>
+                        {% endif %}
+                    {% else %}
+                    <a href="{{ url_for('auth.login') }}?next={{ request.path }}" class="btn btn-primary w-100 mb-3">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Login to Apply
+                    </a>
+                    <p class="text-muted text-center mb-0">Don't have an account? <a href="{{ url_for('auth.register') }}">Sign up</a></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
